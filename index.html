@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo deportivo Closet Sale Liav</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Quicksand:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+/* Estética Closet Sale Liav: crema, azul profundo, azul bebé, cereza; Instrument Serif + Yellowtail + Quicksand */
+:root{color-scheme:light;--bg:#FBF7F0;--card:#FFFFFF;--ink:#3A6EA0;--ink2:#2E5A85;--mut:#4A6F93;--baby:#A9D2F2;--line:#DCEBF8;--cherry:#670626;
+--serif:"Instrument Serif",Georgia,serif;--script:"Yellowtail","Segoe Script",cursive;--sans:"Quicksand",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);font-weight:500;overflow-x:clip;position:relative}
+body::before{content:"";position:absolute;top:-180px;right:-160px;width:520px;height:520px;border-radius:50%;background:var(--baby);opacity:.35;z-index:-1;pointer-events:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--baby);outline-offset:2px}
+.band{padding-inline:max(16px,4vw)}
+header{padding-block:22px 26px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1080px;margin:0 auto;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:30px;line-height:1;letter-spacing:.01em;color:var(--ink)}
+.brand em{font-family:var(--script);font-style:normal;font-size:1.35em;color:var(--cherry);margin-left:2px}
+.count{font-weight:700;font-size:15px;border:2px solid var(--ink);color:var(--ink);padding:6px 14px;border-radius:999px}
+.intro{max-width:1080px;margin:26px auto 0}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--ink)}
+.intro h1{margin-top:10px}
+.intro h1 .s{display:block;font-family:var(--script);color:var(--cherry);font-size:clamp(52px,11vw,86px);line-height:1}
+.intro h1 .r{display:block;font-size:clamp(48px,10vw,84px);line-height:.9;color:var(--ink)}
+.intro p{margin:16px 0 0;max-width:36em;color:var(--ink2);font-weight:600;font-size:18px}
+main{max-width:1080px;margin:18px auto 0;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){main{grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:start}#sel{position:sticky;top:16px}}
+#notice{display:none;background:var(--cherry);color:#FBF7F0;border-radius:999px;padding:10px 18px;margin-bottom:12px;font-weight:700}
+.deck{position:relative}
+.card{background:var(--card);border-radius:26px;overflow:hidden;border:2px solid var(--line);box-shadow:0 14px 36px rgba(58,110,160,.14);touch-action:pan-y;user-select:none;transition:transform .25s ease,opacity .25s ease;position:relative}
+.card.drag{transition:none}
+.ph{position:relative;aspect-ratio:1/1;background:#EAEEEF}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tags{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:rgba(251,247,240,.94);color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.tag.new{background:var(--cherry);color:#FBF7F0}
+.stamp{position:absolute;top:22px;font-weight:700;font-size:18px;letter-spacing:.08em;padding:6px 14px;border-radius:999px;border:3px solid;opacity:0;transform:rotate(-8deg);background:rgba(251,247,240,.95)}
+.stamp.y{right:18px;color:var(--cherry);border-color:var(--cherry)}
+.stamp.n{left:18px;color:var(--ink);border-color:var(--ink);transform:rotate(8deg)}
+.info{padding:16px 18px 18px}
+.info .k{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.info h2{font-size:31px;color:var(--ink);margin-top:4px}
+.meta{color:var(--ink2);font-weight:600;font-size:15px;margin-top:6px}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.price b{font-size:30px;font-weight:700;color:var(--cherry)}
+.price small{color:var(--mut);font-weight:600;font-size:14px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.acts button{min-height:56px;border-radius:999px;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--ink)}
+.no{background:transparent;color:var(--ink)}
+.yes{background:var(--cherry);border-color:var(--cherry)!important;color:#FBF7F0}
+.acts svg{width:20px;height:20px;flex:none}
+.sub{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--mut);font-weight:600;font-size:14px}
+.link{background:none;border:0;color:var(--cherry);font-weight:700;padding:10px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .3s}
+.end{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:28px 22px;text-align:center}
+.end h2{font-family:var(--script);color:var(--cherry);font-size:56px}
+.end p{color:var(--ink2);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#FBF7F0;font-weight:700;font-size:16px;text-decoration:none}
+.btn.cherry{background:var(--cherry);border-color:var(--cherry)}
+.btn.ghost{background:transparent;color:var(--ink)}
+section.panel{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px 18px}
+.panel h2{font-size:38px}
+.panel h2 em{font-family:var(--script);font-style:normal;color:var(--cherry);font-size:1.15em}
+.panel .lead{color:var(--ink2);font-weight:600;margin:6px 0 0}
+#picked{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+#picked li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1.5px dashed var(--line);padding-bottom:10px}
+#picked img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+#picked .n{font-weight:700;line-height:1.25;color:var(--ink)}
+#picked .c{color:var(--mut);font-weight:600;font-size:14px}
+#picked button{border:0;background:none;color:var(--mut);min-width:44px;min-height:44px;border-radius:12px}
+#picked button svg{width:18px;height:18px}
+.empty{color:var(--mut);padding:16px 0 4px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;gap:10px;flex-wrap:wrap;font-weight:700}
+.total b{font-family:var(--serif);font-weight:400;font-size:40px;color:var(--cherry)}
+.fields{display:grid;gap:12px;margin-top:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.fields label{display:grid;gap:4px;font-weight:700;font-size:14px;color:var(--ink2)}
+.fields .wide{grid-column:1/-1}
+.fields input,.fields textarea{font-size:16px;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;color:#14263A;min-height:48px;width:100%}
+.fields textarea{min-height:76px;resize:vertical}
+.send{display:grid;gap:10px;margin-top:16px}
+.send .btn{width:100%}
+#msgwrap{display:none;margin-top:4px}
+#msg{width:100%;min-height:150px;border:1.5px dashed var(--ink);border-radius:16px;padding:12px 14px;background:#fff;color:#14263A;font-size:15px}
+#ok{font-weight:700;color:var(--cherry);min-height:1.5em}
+.fine{color:var(--mut);font-weight:600;font-size:13px;margin-top:12px}
+.all{max-width:1080px;margin:40px auto 0}
+.all h2{font-size:44px}
+.all h2 em{font-family:var(--script);font-style:normal;color:var(--cherry)}
+.group{margin-top:22px}
+.group h3{font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.25em;text-transform:uppercase;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;margin-top:10px}
+.tile{background:var(--card);border-radius:22px;overflow:hidden;border:2px solid var(--line);display:flex;flex-direction:column}
+.tile.like{border-color:var(--cherry)}
+.tile.nope{opacity:.55}
+.tile .ph{aspect-ratio:1/1}
+.tile .t{padding:10px 12px 0;font-family:var(--serif);font-size:20px;line-height:1.1;flex:1;color:var(--ink)}
+.tile .p{padding:4px 12px 0;color:var(--cherry);font-weight:700;font-size:15px}
+.tile .tb{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px}
+.tile .tb button{min-height:44px;border-radius:999px;border:2px solid var(--line);background:transparent;font-weight:700;font-size:14px;color:var(--ink)}
+.tile .tb button[aria-pressed=true].y{background:var(--cherry);border-color:var(--cherry);color:#FBF7F0}
+.tile .tb button[aria-pressed=true].x{background:var(--ink);border-color:var(--ink);color:#FBF7F0}
+footer{max-width:1080px;margin:40px auto 0;padding-block:24px 40px;border-top:1.5px solid var(--line);color:var(--mut);font-weight:600;font-size:14px;text-align:center}
+footer .brand{display:inline-block;margin-bottom:6px}
+@media(prefers-reduced-motion:reduce){.card,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top"><span class="brand">CLOSET SALE <em>Liav</em></span><span class="count" id="count">0 elegidas</span></div>
+  <div class="intro">
+    <div class="eyebrow">Tu personal shopper</div>
+    <h1><span class="s">Catálogo</span><span class="r">deportivo</span></h1>
+    <p>El propósito real de esta página es conocer tu estilo. Marca lo que te gusta y lo que no va contigo; así, como tu personal shopper, puedo encontrarte prendas que de verdad te van a gustar. Al final me envías tu selección por Instagram en un solo mensaje.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div>
+    <div id="notice"></div>
+    <div class="deck" id="deck"></div>
+  </div>
+
+  <section class="panel" id="sel" aria-labelledby="selh">
+    <h2 id="selh">Tu <em>selección</em></h2>
+    <p class="lead" id="sellead">Lo que marques como "Me gusta" aparece aquí.</p>
+    <ul id="picked"></ul>
+    <div class="total" id="totalrow" hidden><span>Total aproximado</span><b id="total">$0</b></div>
+    <div class="fields">
+      <label for="talla">Talla de ropa<input id="talla" value="M" autocomplete="off"></label>
+      <label for="tenis">Talla de tenis (US)<input id="tenis" inputmode="decimal" placeholder="Ej. 10" autocomplete="off"></label>
+      <label for="nota" class="wide">Algo más que quieras decirme<textarea id="nota" placeholder="Colores que prefieres, algo que buscas y no viste aquí..."></textarea></label>
+    </div>
+    <div class="send">
+      <button class="btn cherry" id="sendbtn" type="button">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        Copiar y enviar por Instagram
+      </button>
+      <div id="ok" role="status"></div>
+      <div id="msgwrap">
+        <label for="msg" class="fine">Tu mensaje, por si quieres copiarlo a mano:</label>
+        <textarea id="msg" readonly></textarea>
+        <a class="btn" id="iglink" href="https://ig.me/m/closetsaleliav" target="_blank" rel="noopener">Abrir chat con @closetsaleliav</a>
+      </div>
+    </div>
+    <p class="fine">Los precios están en pesos colombianos e incluyen logística, aduanas y envío a Colombia. Son precios de referencia y te confirmo el valor final antes de comprar.</p>
+  </section>
+</main>
+
+<section class="all band" aria-labelledby="allh">
+  <h2 id="allh">Todo el <em>catálogo</em></h2>
+  <p class="fine" style="font-size:15px">Aquí puedes cambiar lo que marcaste.</p>
+  <div id="all"></div>
+</section>
+
+<footer class="band">
+  <span class="brand">CLOSET SALE <em>Liav</em></span><br>
+  Encargos desde Estados Unidos · Instagram @closetsaleliav<br>
+  <span id="upd"></span>
+</footer>
+
+<script>
+{
+/* ---------- Ajustes de precio (solo para Lia) ---------- */
+const TASA = 3450;          // pesos por dólar (el mismo valor base de tu cotizador)
+const IMPUESTO = 0.07;      // impuesto de venta Florida (como en tu cotizador)
+const GANANCIA = 0.09;      // sobre producto + impuesto
+const MIN_GANANCIA = 8000;  // pesos por pedido
+const LIBRA = 5;            // dólares por libra del casillero
+const ACTUALIZADO = "19 de diciembre de 2026";
+
+/* ---------- Prendas ----------
+   brand: "Puma" o "Adidas" · cat: camisetas | buzos | pantalones | tenis
+   usd: precio en la tienda · lb: peso estimado · added: fecha en que se agregó (AAAA-MM-DD) */
+const CATS = [["camisetas","Camisetas y polos"],["buzos","Buzos y chaquetas"],["pantalones","Sudaderas, joggers y pantalonetas"],["tenis","Tenis"],["accesorios","Accesorios"]];
+const BRANDS = ["Puma","Adidas","Under Armour","Tommy Hilfiger","Michael Kors"];
+const ITEMS = [
+ {id:"pm-tee-ess-negra",brand:"Puma",cat:"camisetas",name:"Camiseta PUMA Essentials logo",color:"Negra con logo gris",more:"También en 8 colores más",sizes:"Talla M disponible",usd:7.99,lb:0.4,img:"img/tee-essentials-negra.jpg",added:"2026-12-19"},
+ {id:"pm-hoodie-small-azul",brand:"Puma",cat:"buzos",name:"Buzo con capota PUMA Essentials",color:"Azul rey, logo pequeño",more:"También en verde oscuro",sizes:"Talla M disponible",usd:22.99,lb:1.3,img:"img/hoodie-small-logo-azul.jpg",added:"2026-12-19"},
+ {id:"pm-pumatech-negro",brand:"Puma",cat:"buzos",name:"Buzo con capota PUMATECH",color:"Negro",more:"También en azul",sizes:"Talla M disponible",usd:25.99,lb:1.3,img:"img/pumatech-hoodie-negro.jpg",added:"2026-12-19"},
+ {id:"pm-zip-hoodie-negra",brand:"Puma",cat:"buzos",name:"Chaqueta con capota y cremallera PUMA Essentials",color:"Negra",more:"También en gris y verde oliva",sizes:"S y M disponibles",usd:40.99,lb:1.3,img:"img/zip-hoodie-negra.jpg",added:"2026-12-19"},
+ {id:"pm-sudadera-no1-negra",brand:"Puma",cat:"pantalones",name:"Sudadera PUMA Essentials No. 1 Logo",color:"Negra",more:"También en gris",sizes:"Talla M disponible",usd:36.99,lb:1.0,img:"img/sudadera-no1-negra.jpg",added:"2026-12-19"},
+ {id:"pm-jogger-acid-azul",brand:"Puma",cat:"pantalones",name:"Jogger PUMA Elevated Essentials Acid Wash",color:"Azul deslavado",more:"También en verde y verde oliva",sizes:"Talla M disponible",usd:23.99,lb:1.0,img:"img/jogger-acid-azul.jpg",added:"2026-12-19"},
+ {id:"pm-palermo-alpine",brand:"Puma",cat:"tenis",name:"Tenis PUMA Palermo",color:"Crema con suela caramelo",more:"También en 4 colores más",sizes:"Tallas US 9 a 13 disponibles",usd:60.99,lb:2.5,img:"img/palermo-alpine.jpg",added:"2026-12-19"},
+ {"id": "pm-sudadera-682606-negra", "brand": "Puma", "cat": "pantalones", "name": "Sudadera PUMA Essentials No. 1 Logo (puño)", "color": "Negra", "more": "", "sizes": "S y M disponibles", "usd": 33.99, "lb": 1.0, "img": "img/pm-sudadera-682606-negra.jpg", "added": "2026-12-19"},
+ {"id": "pm-tee-688845-cafe", "brand": "Puma", "cat": "camisetas", "name": "Camiseta PUMA Essentials logo", "color": "Café claro (Ice Coffee)", "more": "", "sizes": "S y M disponibles", "usd": 7.99, "lb": 0.4, "img": "img/pm-tee-688845-cafe.jpg", "added": "2026-12-19"},
+ {"id": "pm-tee-688845-azul", "brand": "Puma", "cat": "camisetas", "name": "Camiseta PUMA Essentials logo", "color": "Azul rey (Mountain Blue)", "more": "", "sizes": "S y M disponibles", "usd": 7.99, "lb": 0.4, "img": "img/pm-tee-688845-azul.jpg", "added": "2026-12-19"},
+ {"id": "pm-club5v5-negro", "brand": "Puma", "cat": "tenis", "name": "Tenis PUMA Club 5v5 Lux", "color": "Negro con dorado y suela caramelo", "more": "", "sizes": "Tallas US 7 a 14 disponibles", "usd": 53.99, "lb": 2.5, "img": "img/pm-club5v5-negro.jpg", "added": "2026-12-19"},
+ {"id": "pm-club5v5-blanco", "brand": "Puma", "cat": "tenis", "name": "Tenis PUMA Club 5v5 Lux", "color": "Blanco con dorado y suela caramelo", "more": "", "sizes": "Tallas US 7 a 11.5, 13 y 14 disponibles", "usd": 42.99, "lb": 2.5, "img": "img/pm-club5v5-blanco.jpg", "added": "2026-12-19"},
+ {"id": "pm-zip-hoodie-gris", "brand": "Puma", "cat": "buzos", "name": "Chaqueta con capota y cremallera PUMA Essentials", "color": "Gris jaspeado", "more": "", "sizes": "S y M disponibles", "usd": 40.99, "lb": 1.3, "img": "img/pm-zip-hoodie-gris.jpg", "added": "2026-12-19"},
+ {"id": "pm-electro-sl-gris", "brand": "Puma", "cat": "tenis", "name": "Tenis PUMA Electro SL", "color": "Gris con azul marino", "more": "", "sizes": "Tallas US 7, 7.5 y 9.5 a 14 disponibles", "usd": 49.99, "lb": 2.5, "img": "img/pm-electro-sl-gris.jpg", "added": "2026-12-19"},
+ {"id": "pm-bmw-driftcat-negro", "brand": "Puma", "cat": "tenis", "name": "Tenis PUMA BMW M Motorsport Drift Cat 11", "color": "Negro con azul y rojo", "more": "Según reseñas tallan un poco pequeños", "sizes": "Tallas US 7 a 14 disponibles (según reseñas tallan pequeños)", "usd": 53.99, "lb": 2.2, "img": "img/pm-bmw-driftcat-negro.jpg", "added": "2026-12-19"},
+ {"id": "pm-electro-rojo", "brand": "Puma", "cat": "tenis", "name": "Tenis PUMA Electro", "color": "Rojo con negro", "more": "", "sizes": "Tallas US 7 a 14 disponibles", "usd": 49.99, "lb": 2.5, "img": "img/pm-electro-rojo.jpg", "added": "2026-12-19"},
+ {"id": "pm-tee-graphics-arena", "brand": "Puma", "cat": "camisetas", "name": "Camiseta PUMA House of Graphics", "color": "Arena (Desert Dust)", "more": "", "sizes": "Solo talla S disponible (M agotada)", "usd": 11.99, "lb": 0.4, "img": "img/pm-tee-graphics-arena.jpg", "added": "2026-12-19", "fix": "S"},
+ {"id": "pm-magnetic-negro", "brand": "Puma", "cat": "tenis", "name": "Tenis PUMA Magnetic", "color": "Negro con gris", "more": "", "sizes": "Tallas US 7 a 14 disponibles", "usd": 43.99, "lb": 2.5, "img": "img/pm-magnetic-negro.jpg", "added": "2026-12-19"},
+ {"id": "pm-voltaic-negro", "brand": "Puma", "cat": "tenis", "name": "Tenis PUMA Voltaic Evo (horma ancha)", "color": "Negro con detalles rojos", "more": "Horma ancha", "sizes": "Tallas US 7 a 13 disponibles (no aplica el código JOLLY)", "usd": 60.99, "lb": 2.5, "img": "img/pm-voltaic-negro.jpg", "added": "2026-12-19"},
+ {"id": "pm-speedcat-bronce", "brand": "Puma", "cat": "tenis", "name": "Tenis PUMA Speedcat Dress-Up", "color": "Café bronce mate con suela caramelo", "more": "También en negro", "sizes": "Tallas US 7 a 14 disponibles", "usd": 78.99, "lb": 2.2, "img": "img/pm-speedcat-bronce.jpg", "added": "2026-12-19"},
+ {"id": "pm-bigcat-gris", "brand": "Puma", "cat": "camisetas", "name": "Camiseta PUMA Essentials Big Cat", "color": "Gris jaspeado con logo negro", "more": "También en negro y blanco", "sizes": "S y M disponibles", "usd": 7.99, "lb": 0.4, "img": "img/pm-bigcat-gris.jpg", "added": "2026-12-19"},
+ {"id": "pm-bmw-pm1-gris", "brand": "Puma", "cat": "buzos", "name": "Chaqueta con capota PUMA BMW M Motorsport PM1", "color": "Gris jaspeado", "more": "También en azul", "sizes": "S y M disponibles", "usd": 83.99, "lb": 1.3, "img": "img/pm-bmw-pm1-gris.jpg", "added": "2026-12-19"},
+ {"id": "pm-relaxed-verde", "brand": "Puma", "cat": "buzos", "name": "Buzo con capota PUMA Essentials Relaxed", "color": "Verde menta (Light Moss)", "more": "También en azul, café y caramelo", "sizes": "S y M disponibles", "usd": 22.99, "lb": 1.3, "img": "img/pm-relaxed-verde.jpg", "added": "2026-12-19"},
+ {"id": "pm-relaxed-rojo", "brand": "Puma", "cat": "buzos", "name": "Buzo con capota PUMA Essentials Relaxed", "color": "Rojo ladrillo (Exotic Red)", "more": "También en azul, café y caramelo", "sizes": "S y M disponibles", "usd": 22.99, "lb": 1.3, "img": "img/pm-relaxed-rojo.jpg", "added": "2026-12-19"},
+ {"id": "pm-mclaren-papaya", "brand": "Puma", "cat": "buzos", "name": "Buzo con capota PUMA McLaren Mastercard F1 Team", "color": "Naranja papaya con negro", "more": "", "sizes": "S y M disponibles", "usd": 89.99, "lb": 1.3, "img": "img/pm-mclaren-papaya.jpg", "added": "2026-12-19"},
+ {"id": "pm-duffel-blanco", "brand": "Puma", "cat": "accesorios", "name": "Maletín deportivo PUMA Evercat Demand", "color": "Blanco con negro y logo verde menta", "more": "", "sizes": "Talla única, disponible", "usd": 20.99, "lb": 1.5, "img": "img/pm-duffel-blanco.jpg", "added": "2026-12-19", "fix": "única"},
+ {"id": "pm-ferrari-driftcat-rojo", "brand": "Puma", "cat": "tenis", "name": "Tenis PUMA Scuderia Ferrari Drift Cat 11", "color": "Rojo Ferrari con blanco", "more": "También en negro. Según reseñas tallan un poco pequeños", "sizes": "US 7, 7.5, 8.5 y 9.5 a 13 (según reseñas tallan pequeños)", "usd": 56.99, "lb": 2.2, "img": "img/pm-ferrari-driftcat-rojo.jpg", "added": "2026-12-19"},
+ {"id": "pm-cargo-indigo", "brand": "Puma", "cat": "pantalones", "name": "Pantalón cargo de sudadera PUMA Elevated Essentials", "color": "Azul índigo", "more": "También en negro, gris, beige, verde y vinotinto", "sizes": "S y M disponibles", "usd": 26.99, "lb": 1.0, "img": "img/pm-cargo-indigo.jpg", "added": "2026-12-19"},
+ {"id": "pm-polo-negro", "brand": "Puma", "cat": "camisetas", "name": "Polo PUMA Essentials All In (tela deportiva que seca rápido)", "color": "Negro", "more": "También en gris, verde y azul", "sizes": "S y M disponibles", "usd": 16.99, "lb": 0.4, "img": "img/pm-polo-negro.jpg", "added": "2026-12-19"},
+ {"id": "pm-ferrari-t7-negra", "brand": "Puma", "cat": "buzos", "name": "Chaqueta deportiva PUMA Scuderia Ferrari T7", "color": "Negra", "more": "", "sizes": "S y M disponibles", "usd": 63.99, "lb": 1.3, "img": "img/pm-ferrari-t7-negra.jpg", "added": "2026-12-19"},
+ {"id": "ad-tricot-azul", "brand": "Adidas", "cat": "buzos", "name": "Chaqueta deportiva adidas 3-Stripes Tricot", "color": "Azul oscuro con rayas blancas", "more": "También en negro (solo talla S)", "sizes": "Solo talla S disponible (la M está agotada)", "usd": 19.0, "lb": 1.0, "img": "img/ad-tricot-azul.jpg", "added": "2026-12-19", "fix": "S"},
+ {"id": "ad-otr-short-negro", "brand": "Adidas", "cat": "pantalones", "name": "Pantaloneta adidas Own The Run", "color": "Negra", "more": "", "sizes": "S y M disponibles", "usd": 18.0, "lb": 0.4, "img": "img/ad-otr-short-negro.jpg", "added": "2026-12-19"},
+ {"id": "mk-polo-negro", "brand": "Michael Kors", "cat": "camisetas", "name": "Polo Michael Kors Greenwich con logo", "color": "Negro con estampado de logo", "more": "También en blanco y azul noche", "sizes": "S y M disponibles", "usd": 39.2, "lb": 0.4, "img": "img/mk-polo-negro.jpg", "added": "2026-12-19"},
+ {"id": "ad-hoodie-gris", "brand": "Adidas", "cat": "buzos", "name": "Buzo con capota adidas Essentials 3-Stripes", "color": "Gris jaspeado con rayas negras", "more": "", "sizes": "Solo talla S disponible (la M está agotada)", "usd": 21.0, "lb": 1.3, "img": "img/ad-hoodie-gris.jpg", "added": "2026-12-19", "fix": "S"},
+ {"id": "mk-wallet-logo-negra", "brand": "Michael Kors", "cat": "accesorios", "name": "Billetera Michael Kors Cooper con logo y tarjetero", "color": "Negra con logo", "more": "También en azul y en café con negro", "sizes": "Talla única, disponible", "usd": 31.2, "lb": 0.3, "img": "img/mk-wallet-logo-negra.jpg", "added": "2026-12-19", "fix": "única"},
+ {"id": "ua-assert10-blanco", "brand": "Under Armour", "cat": "tenis", "name": "Tenis Under Armour Charged Assert 10", "color": "Blancos", "more": "", "sizes": "Tallas US 7, 7.5, 8.5 a 12, 13 y 14 disponibles", "usd": 69.97, "lb": 2.5, "img": "img/ua-assert10-blanco.jpg", "added": "2026-12-19"},
+ {"id": "ad-futureicons-gris", "brand": "Adidas", "cat": "pantalones", "name": "Pantaloneta adidas Future Icons 3-Stripes", "color": "Gris oscuro", "more": "También en verde oliva", "sizes": "S y M disponibles", "usd": 17.0, "lb": 0.5, "img": "img/ad-futureicons-gris.jpg", "added": "2026-12-19"},
+ {"id": "ua-waffle-gris", "brand": "Under Armour", "cat": "camisetas", "name": "Camiseta manga larga Under Armour Waffle", "color": "Gris azulado", "more": "", "sizes": "S y M disponibles", "usd": 31.97, "lb": 0.5, "img": "img/ua-waffle-gris.jpg", "added": "2026-12-19"},
+ {"id": "mk-wallet-saffiano-negra", "brand": "Michael Kors", "cat": "accesorios", "name": "Billetera Michael Kors Cooper de cuero saffiano con tarjetero", "color": "Negra", "more": "También en azul oscuro", "sizes": "Talla única, disponible", "usd": 31.2, "lb": 0.3, "img": "img/mk-wallet-saffiano-negra.jpg", "added": "2026-12-19", "fix": "única"},
+ {"id": "th-polo-azul", "brand": "Tommy Hilfiger", "cat": "camisetas", "name": "Polo Tommy Hilfiger Regular Fit (tela que seca rápido)", "color": "Azul oscuro", "more": "También en negro, blanco y rojo", "sizes": "S y M disponibles", "usd": 37.25, "lb": 0.4, "img": "img/th-polo-azul.jpg", "added": "2026-12-19"}
+
+];
+
+/* ---------- Precios ---------- */
+const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
+const calc = it => {
+  const base = it.usd * (1 + IMPUESTO);
+  const gan = base * GANANCIA;
+  const totalUsd = base + gan + it.lb * LIBRA;
+  return {precio: Math.ceil(totalUsd * TASA / 1000) * 1000, gan: gan * TASA};
+};
+const catIdx = c => CATS.findIndex(x => x[0] === c);
+const ORDER = ITEMS.slice().sort((a,b) => (BRANDS.indexOf(a.brand) - BRANDS.indexOf(b.brand)) || (catIdx(a.cat) - catIdx(b.cat)));
+const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
+const catName = c => (CATS.find(x => x[0] === c) || [c, c])[1];
+
+/* ---------- Estado (solo en este teléfono) ---------- */
+const KEY = "csl-puma-v1";
+let st = {d:{}, seen:[], visits:0};
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.d) st = Object.assign(st, s); } catch (e) {}
+const returning = st.visits > 0;
+const NEW = new Set(returning ? ITEMS.filter(i => !st.seen.includes(i.id)).map(i => i.id) : []);
+st.visits++;
+const history = [];
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const markSeen = id => { if (!st.seen.includes(id)) { st.seen.push(id); } };
+save();
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const heart = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.6 1.2 5.2 3 1.6-1.8 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+const cross = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+/* ---------- Tarjetas ---------- */
+const queue = () => ORDER.filter(i => !st.d[i.id]);
+const decide = (id, v) => {
+  history.push([id, st.d[id]]);
+  if (v) st.d[id] = v; else delete st.d[id];
+  markSeen(id); save(); renderAll();
+};
+
+function renderDeck() {
+  const q = queue(), done = ITEMS.length - q.length, deck = $("deck");
+  const bar = `<div class="bar" aria-hidden="true"><i style="width:${Math.round(done / ITEMS.length * 100)}%"></i></div>`;
+  if (!q.length) {
+    const likes = ITEMS.filter(i => st.d[i.id] === "like").length;
+    deck.innerHTML = `<div class="end"><h2>${likes ? "¡Listo!" : "Ya viste todo"}</h2>
+      <p>${likes ? `Elegiste ${likes} ${likes === 1 ? "prenda" : "prendas"}. Revisa tu selección y envíamela.` : "No marcaste nada como tuyo todavía. Puedes volver a mirar o contarme qué buscas."}</p>
+      <div style="display:grid;gap:10px;margin-top:14px">
+        <a class="btn cherry" href="#sel">Ver mi selección</a>
+        <button class="btn ghost" type="button" id="restart">Volver a ver todo</button>
+      </div>${bar}</div>`;
+    $("restart").onclick = () => { st.d = {}; save(); renderAll(); };
+    return;
+  }
+  const it = q[0], p = calc(it);
+  markSeen(it.id); save();
+  deck.innerHTML = `<article class="card" id="card" aria-label="${esc(it.name)}">
+      <div class="ph"><img src="${esc(it.img)}" alt="${esc(it.name + ", " + it.color)}">
+        <div class="tags">${NEW.has(it.id) ? '<span class="tag new">Nuevo</span>' : ""}</div>
+        <span class="stamp y" id="sy">ME GUSTA</span><span class="stamp n" id="sn">NO ES MI ESTILO</span>
+      </div>
+      <div class="info">
+        <div class="k">${esc(it.brand)} · ${esc(catName(it.cat))}</div><h2>${esc(it.name)}</h2>
+        <div class="meta">${esc(it.color)}${it.more ? " · " + esc(it.more) : ""}<br>${esc(it.sizes)}</div>
+        <div class="price"><b>${cop(p.precio)}</b><small>Puesto en Colombia</small></div>
+      </div>
+    </article>
+    <div class="acts">
+      <button type="button" class="no" id="bno">${cross}No es mi estilo</button>
+      <button type="button" class="yes" id="byes">${heart}Me gusta</button>
+    </div>
+    <div class="sub"><span>${done + 1} de ${ITEMS.length}</span><button type="button" class="link" id="undo" ${history.length ? "" : "hidden"}>Deshacer</button></div>${bar}`;
+  const card = $("card");
+  const fly = v => {
+    const dir = v === "like" ? 1 : -1;
+    card.style.transform = `translateX(${dir * 120}%) rotate(${dir * 12}deg)`;
+    card.style.opacity = "0";
+    setTimeout(() => decide(it.id, v), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220);
+  };
+  $("byes").onclick = () => fly("like");
+  $("bno").onclick = () => fly("no");
+  $("undo").onclick = undo;
+  let x0 = null, dx = 0;
+  card.addEventListener("pointerdown", e => { x0 = e.clientX; dx = 0; card.classList.add("drag"); card.setPointerCapture(e.pointerId); });
+  card.addEventListener("pointermove", e => {
+    if (x0 === null) return;
+    dx = e.clientX - x0;
+    card.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg)`;
+    $("sy").style.opacity = Math.max(0, Math.min(1, dx / 90));
+    $("sn").style.opacity = Math.max(0, Math.min(1, -dx / 90));
+  });
+  const end = () => {
+    if (x0 === null) return;
+    x0 = null; card.classList.remove("drag");
+    if (dx > 90) fly("like"); else if (dx < -90) fly("no");
+    else { card.style.transform = ""; $("sy").style.opacity = 0; $("sn").style.opacity = 0; }
+  };
+  card.addEventListener("pointerup", end);
+  card.addEventListener("pointercancel", end);
+}
+function undo() {
+  const last = history.pop(); if (!last) return;
+  if (last[1]) st.d[last[0]] = last[1]; else delete st.d[last[0]];
+  save(); renderAll();
+}
+
+/* ---------- Selección ---------- */
+const liked = () => ORDER.filter(i => st.d[i.id] === "like");
+function totals() {
+  const l = liked();
+  let sum = 0, gan = 0;
+  l.forEach(i => { const p = calc(i); sum += p.precio; gan += p.gan; });
+  if (l.length && gan < MIN_GANANCIA) sum += Math.ceil((MIN_GANANCIA - gan) / 1000) * 1000;
+  return sum;
+}
+function renderSel() {
+  const l = liked();
+  $("count").textContent = l.length + (l.length === 1 ? " elegida" : " elegidas");
+  $("sellead").textContent = l.length ? `${l.length} ${l.length === 1 ? "prenda" : "prendas"} con tu estilo.` : 'Lo que marques como "Me gusta" aparece aquí.';
+  $("picked").innerHTML = l.length ? l.map(i => `<li><img src="${esc(i.img)}" alt=""><div><div class="n">${esc(i.name)}</div><div class="c">${esc(i.color)} · ${cop(calc(i).precio)}</div></div><button type="button" data-rm="${esc(i.id)}" aria-label="Quitar ${esc(i.name)}">${cross}</button></li>`).join("") : '<li class="empty" style="display:block;border:0">Aún no has marcado nada.</li>';
+  $("totalrow").hidden = !l.length;
+  $("total").textContent = cop(totals());
+  $("picked").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => decide(b.dataset.rm, "no"));
+}
+
+/* ---------- Todo el catálogo ---------- */
+function renderAllGrid() {
+  let html = "";
+  BRANDS.forEach(br => CATS.forEach(([c, label]) => {
+    const list = ORDER.filter(i => i.brand === br && i.cat === c);
+    if (!list.length) return;
+    html += `<div class="group"><h3>${esc(br)} · ${esc(label)}</h3><div class="grid">` + list.map(i => {
+      const d = st.d[i.id];
+      return `<div class="tile ${d === "like" ? "like" : d === "no" ? "nope" : ""}">
+        <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy">${NEW.has(i.id) ? '<div class="tags"><span class="tag new">Nuevo</span></div>' : ""}</div>
+        <div class="t">${esc(i.name)}</div><div class="p">${esc(i.color)} · ${cop(calc(i).precio)}</div>
+        <div class="tb"><button type="button" class="x" data-id="${esc(i.id)}" data-v="no" aria-pressed="${d === "no"}">No</button><button type="button" class="y" data-id="${esc(i.id)}" data-v="like" aria-pressed="${d === "like"}">Me gusta</button></div>
+      </div>`;
+    }).join("") + "</div></div>";
+  }));
+  $("all").innerHTML = html;
+  $("all").querySelectorAll("[data-v]").forEach(b => b.onclick = () => decide(b.dataset.id, st.d[b.dataset.id] === b.dataset.v ? null : b.dataset.v));
+}
+
+function renderAll() { renderDeck(); renderSel(); renderAllGrid(); }
+
+/* ---------- Mensaje para Instagram ---------- */
+function buildMsg() {
+  const l = liked();
+  const talla = $("talla").value.trim() || "M", tenis = $("tenis").value.trim(), nota = $("nota").value.trim();
+  let t = "Hola Lia, esta es mi selección del catálogo deportivo:\n\n";
+  if (l.length) {
+    l.forEach((i, n) => {
+      const sz = i.fix ? `talla ${i.fix}` : i.cat === "tenis" ? (tenis ? `talla US ${tenis}` : "talla de tenis por confirmar") : `talla ${talla}`;
+      t += `${n + 1}. ${i.name} (${i.color}), ${sz}, ${cop(calc(i).precio)}\n`;
+    });
+    t += `\nTotal aproximado: ${cop(totals())}\n`;
+  } else {
+    t += "Todavía no marqué nada, pero quiero ver más opciones.\n";
+  }
+  t += `\nTalla de ropa: ${talla}`;
+  if (tenis) t += `\nTalla de tenis (US): ${tenis}`;
+  if (nota) t += `\nNota: ${nota}`;
+  return t;
+}
+$("sendbtn").onclick = () => {
+  const t = buildMsg();
+  $("msg").value = t;
+  $("msgwrap").style.display = "block";
+  const done = ok => {
+    $("ok").textContent = ok ? "Copiado. Abre el chat y pega el mensaje." : "Copia el mensaje de abajo y pégalo en el chat.";
+  };
+  try {
+    navigator.clipboard.writeText(t).then(() => done(true), () => done(false));
+  } catch (e) { done(false); }
+};
+$("msg").addEventListener("focus", e => e.target.select());
+
+
+$("upd").textContent = "Precios de referencia del " + ACTUALIZADO + ".";
+if (NEW.size) { $("notice").style.display = "block"; $("notice").textContent = `Hay ${NEW.size} ${NEW.size === 1 ? "prenda nueva" : "prendas nuevas"} desde tu última visita.`; }
+renderAll();
+}
+</script>
+</body>
+</html>
